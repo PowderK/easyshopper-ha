@@ -5,7 +5,7 @@ import uuid
 import base64
 import logging
 from datetime import datetime
-from .const import BASE_URL, API_PATH, SUB_KEY, USER_AGENT
+from .const import BASE_URL, API_PATH, SUB_KEY, USER_AGENT, DEFAULT_STORE_GUID
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -40,12 +40,14 @@ class EasyShopperAPI:
             self.device_id = str(uuid.uuid4()).upper()
         
         url = f"{BASE_URL}{API_PATH}/v4/signup"
-        payload = {"uniqueDeviceId": f"UUID-{self.device_id[:8]}"}
+        payload = {"uniqueDeviceId": f"UUID-{self.device_id[:8]}", "storeGuid": DEFAULT_STORE_GUID}
         
         async with self.session.post(url, json=payload, headers=self.get_headers()) as r:
             if r.status == 200:
                 data = await r.json()
                 self.secret = data.get("secret")
+                if data.get("deviceId"):
+                    self.device_id = data.get("deviceId")
                 return self.secret
             else:
                 _LOGGER.error("Signup failed: %s", await r.text())

@@ -13,7 +13,7 @@ CONF_ADD_ITEM_TO_SHOPPING_LIST_ACCEPTED = "tos_accepted"
 BASE_URL = "https://api.es-prod.whiz-cart.com"
 API_PATH = "/mobile-backend/api"
 SUB_KEY = "4a8bbd6458444086b7f51ca8b5a89ca9"
-USER_AGENT = "Whiz-Cart/4.146.0-149924; (ios 15.8.5)"
+USER_AGENT = "Whiz-Cart/4.149.0-149924; (ios 15.8.5)"
 
 # Legal URLs
 URL_AGB = "https://www.edeka.de/easyshopper/agb"
