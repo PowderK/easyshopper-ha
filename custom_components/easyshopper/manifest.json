@@ -2,8 +2,9 @@
   "domain": "easyshopper",
   "name": "EASY Shopper",
   "documentation": "https://github.com/PowderK/easyshopper-ha",
+  "issue_tracker": "https://github.com/PowderK/easyshopper-ha/issues",
   "requirements": ["qrcode==8.2"],
-  "codeowners": [],
+  "codeowners": ["@PowderK"],
   "version": "0.1.0",
   "iot_class": "cloud_polling",
   "config_flow": true
