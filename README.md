@@ -6,7 +6,7 @@
   <p>
     <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge" alt="HACS" /></a>
     <a href="https://github.com/PowderK/easyshopper-ha/releases"><img src="https://img.shields.io/github/v/release/PowderK/easyshopper-ha?style=for-the-badge" alt="GitHub Release" /></a>
-    <a href="https://www.buymeacoffee.com/DEIN_BENUTZERNAME"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" /></a>
+    <a href="https://github.com/sponsors/PowderK"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Support-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white" alt="GitHub Sponsors" /></a>
   </p>
 
   <p>
@@ -71,12 +71,12 @@ Klicke einfach auf den Button, um das Repository direkt in deinem HACS hinzuzuf�
 
 ---
 
-## ☕ Unterstützung
+## 💖 Unterstützung
 
-Wenn dir diese Integration im Alltag hilft und du die Weiterentwicklung unterstützen möchtest, freue ich mich sehr über einen Kaffee!
+Wenn dir diese Integration im Alltag hilft und du die Weiterentwicklung unterstützen möchtest, freue ich mich sehr über ein Sponsoring auf GitHub!
 
-<a href="https://www.buymeacoffee.com/DEIN_BENUTZERNAME" target="_blank">
-  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="45" />
+<a href="https://github.com/sponsors/PowderK" target="_blank">
+  <img src="https://img.shields.io/badge/Sponsor%20me%20on%20GitHub-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white" alt="GitHub Sponsors" height="35" />
 </a>
 
 ---
