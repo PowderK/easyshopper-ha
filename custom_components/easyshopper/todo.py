@@ -79,23 +79,24 @@ class EasyShopperTodoList(CoordinatorEntity, TodoListEntity):
 
     async def async_create_todo_item(self, item: TodoItem) -> None:
         """Add an item to the list."""
-        # Note: We use a default amount of 1 and generic category for now
         await self._api.add_item(
             product_name=item.summary,
             store_guid=self._entry.data.get(CONF_STORE_GUID)
         )
-        await self.coordinator.async_refresh()
+        await self.coordinator.async_request_refresh()
 
     async def async_update_todo_item(self, item: TodoItem) -> None:
         """Update a todo item (Delete if completed)."""
         if item.status == TodoItemStatus.COMPLETED:
-            # Delete from EasyShopper if marked as done in HA
-            await self._api.delete_item(item.uid)
-        
-        await self.coordinator.async_refresh()
+            await self._api.delete_item(
+                item.uid,
+                store_guid=self._entry.data.get(CONF_STORE_GUID)
+            )
+        await self.coordinator.async_request_refresh()
 
     async def async_delete_todo_items(self, uids: list[str]) -> None:
         """Delete items from the list."""
+        store_guid = self._entry.data.get(CONF_STORE_GUID)
         for uid in uids:
-            await self._api.delete_item(uid)
-        await self.coordinator.async_refresh()
+            await self._api.delete_item(uid, store_guid=store_guid)
+        await self.coordinator.async_request_refresh()

@@ -60,6 +60,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         "api": api,
         "coordinator": coordinator,
         "shortcuts": shortcut_manager,
+        "store_guid": entry.data.get(CONF_STORE_GUID),
     }
 
     async def _get_active_entry():
@@ -104,7 +105,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
         for item in items:
             amount = call.data.get("amount") or item.get("amount", 1)
-            await target_api.add_item(item["name"], amount=amount)
+            await target_api.add_item(item["name"], amount=amount, store_guid=data.get("store_guid"))
         await coord.async_request_refresh()
 
     async def handle_scan_barcode(call: ServiceCall) -> None:
@@ -133,7 +134,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
         name = product["name"]
         category = category_override or product.get("category", "Allgemein")
-        await target_api.add_item(name, amount=amount)
+        await target_api.add_item(name, amount=amount, store_guid=data.get("store_guid"))
 
         if save_shortcut:
             await mgr.async_add_or_update(

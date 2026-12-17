@@ -120,12 +120,12 @@ class EasyShopperAPI:
 
     async def add_item(self, product_name: str, amount: int = 1, store_guid: str = None):
         """Add or update an item on the shopping list."""
-        if not self.token: await self.login()
-        target_store = store_guid or self.store_guid
-        
+        if not self.token:
+            await self.login()
+        target_store = store_guid or self.store_guid or DEFAULT_STORE_GUID
+
         url = f"{BASE_URL}{API_PATH}/v5/shoppingList/addOrUpdate/{target_store}"
-        
-        # Simple category logic (can be expanded later)
+
         payload = {
             "amount": amount,
             "cgIcon": "diverse_nonfood",
@@ -140,6 +140,10 @@ class EasyShopperAPI:
         }
 
         async with self.session.post(url, json=payload, headers=self.get_headers()) as r:
+            if r.status == 401:
+                await self.login()
+                async with self.session.post(url, json=payload, headers=self.get_headers()) as r2:
+                    return r2.status == 200
             return r.status == 200
 
     async def lookup_barcode_edeka(self, barcode: str, store_guid: str = None) -> dict | None:
@@ -189,18 +193,20 @@ class EasyShopperAPI:
             _LOGGER.debug("Open Food Facts lookup failed for %s: %s", barcode, err)
         return None
 
-    async def delete_item(self, item_guid: str):
-        """Remove an item from the shopping list."""
-        if not self.token: await self.login()
-        
-        # The API usually uses DELETE or a specific endoint for removal.
-        # Based on research, it might be /v4/shoppingList/delete or similar.
-        # If unknown, we can try to 'update' with amount 0 if supported.
-        # But let's check strings for 'delete' in shoppingList context.
-        url = f"{BASE_URL}{API_PATH}/v4/shoppingList/delete"
-        payload = {"shoppingListItemGuids": [item_guid]}
-        
+    async def delete_item(self, item_guid: str, store_guid: str = None):
+        """Remove an item from the shopping list by setting amount to 0."""
+        if not self.token:
+            await self.login()
+        target_store = store_guid or self.store_guid or DEFAULT_STORE_GUID
+
+        url = f"{BASE_URL}{API_PATH}/v5/shoppingList/addOrUpdate/{target_store}"
+        payload = {"shoppingListItemGuid": item_guid, "amount": 0}
+
         async with self.session.post(url, json=payload, headers=self.get_headers()) as r:
+            if r.status == 401:
+                await self.login()
+                async with self.session.post(url, json=payload, headers=self.get_headers()) as r2:
+                    return r2.status == 200
             return r.status == 200
 
     async def lookup_barcode_edeka(self, barcode: str, store_guid: str = None) -> dict | None:
