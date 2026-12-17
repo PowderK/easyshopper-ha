@@ -105,8 +105,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             raise HomeAssistantError("Bitte 'name' oder 'category' angeben.")
 
         for item in items:
-            amount = call.data.get("amount") or item.get("amount", 1)
-            ok = await target_api.add_item(item["name"], amount=amount, store_guid=data.get("store_guid"))
+            add_amount = int(call.data.get("amount") or item.get("amount", 1))
+            item_guid = None
+            new_amount = add_amount
+            name_lower = item["name"].strip().lower()
+            for existing in (coord.data or []):
+                ex_name = (existing.get("tag") or (existing.get("product") or {}).get("name") or "").strip().lower()
+                if ex_name == name_lower:
+                    item_guid = existing.get("shoppingListItemGuid")
+                    new_amount = int(existing.get("amount") or 1) + add_amount
+                    break
+
+            ok = await target_api.add_item(
+                item["name"],
+                amount=new_amount,
+                store_guid=data.get("store_guid"),
+                item_guid=item_guid,
+            )
             if not ok:
                 raise HomeAssistantError(f"Konnte '{item['name']}' nicht zur EASY Shopper Liste hinzufügen.")
         await asyncio.sleep(0.4)
@@ -138,7 +153,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
         name = product["name"]
         category = category_override or product.get("category", "Allgemein")
-        ok = await target_api.add_item(name, amount=amount, store_guid=data.get("store_guid"))
+        item_guid = None
+        new_amount = amount
+        name_lower = name.strip().lower()
+        for existing in (coord.data or []):
+            ex_name = (existing.get("tag") or (existing.get("product") or {}).get("name") or "").strip().lower()
+            if ex_name == name_lower:
+                item_guid = existing.get("shoppingListItemGuid")
+                new_amount = int(existing.get("amount") or 1) + amount
+                break
+
+        ok = await target_api.add_item(
+            name,
+            amount=new_amount,
+            store_guid=data.get("store_guid"),
+            item_guid=item_guid,
+        )
         if not ok:
             raise HomeAssistantError(f"Konnte '{name}' nicht zur EASY Shopper Liste hinzufügen.")
 

@@ -118,7 +118,13 @@ class EasyShopperAPI:
                     return await r2.json() if r2.status == 200 else []
             return await r.json() if r.status == 200 else []
 
-    async def add_item(self, product_name: str, amount: int = 1, store_guid: str = None):
+    async def add_item(
+        self,
+        product_name: str,
+        amount: int = 1,
+        store_guid: str = None,
+        item_guid: str = None,
+    ):
         """Add or update an item on the shopping list."""
         if not self.token:
             await self.login()
@@ -138,6 +144,8 @@ class EasyShopperAPI:
             "tag": product_name,
             "groupName": "diverse_nonfood"
         }
+        if item_guid:
+            payload["shoppingListItemGuid"] = item_guid
 
         async with self.session.post(url, json=payload, headers=self.get_headers()) as r:
             if r.status == 401:
