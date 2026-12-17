@@ -33,6 +33,13 @@ add_shortcut:
       example: "4008400404127"
       selector:
         text:
+    icon:
+      name: Icon
+      description: Icon für die Shortcut-Kachel.
+      required: false
+      default: "mdi:cart-plus"
+      selector:
+        icon:
 
 remove_shortcut:
   name: Shortcut entfernen

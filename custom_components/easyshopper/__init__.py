@@ -75,6 +75,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             category=call.data.get("category", "Allgemein"),
             amount=call.data.get("amount", 1),
             barcode=call.data.get("barcode"),
+            icon=call.data.get("icon"),
         )
 
     async def handle_remove_shortcut(call: ServiceCall) -> None:

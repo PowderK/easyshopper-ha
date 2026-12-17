@@ -60,6 +60,7 @@ class ShortcutManager:
         category: str = "Allgemein",
         amount: int = 1,
         barcode: str | None = None,
+        icon: str | None = None,
     ) -> dict[str, Any]:
         """Add or update a shortcut."""
         existing = self.find_by_name(name) or (self.find_by_barcode(barcode) if barcode else None)
@@ -68,6 +69,7 @@ class ShortcutManager:
             "category": category.strip() or "Allgemein",
             "amount": max(1, int(amount)),
             "barcode": barcode.strip() if barcode else (existing.get("barcode") if existing else None),
+            "icon": icon.strip() if icon else (existing.get("icon") if existing else "mdi:cart-plus"),
         }
         if existing:
             self._shortcuts[self._shortcuts.index(existing)] = entry
