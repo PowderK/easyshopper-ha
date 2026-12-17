@@ -23,7 +23,12 @@ class ShortcutManager:
         if isinstance(data, dict) and isinstance(data.get("shortcuts"), list):
             self._shortcuts = data["shortcuts"]
         else:
-            self._shortcuts = []
+            self._shortcuts = [
+                {"name": "Milch", "category": "Milchprodukte", "amount": 1, "barcode": None, "icon": "mdi:cup"},
+                {"name": "Brot", "category": "Backwaren", "amount": 1, "barcode": None, "icon": "mdi:baguette"},
+                {"name": "Äpfel", "category": "Obst & Gemüse", "amount": 1, "barcode": None, "icon": "mdi:food-apple"},
+            ]
+            await self._async_save()
 
     async def _async_save(self) -> None:
         """Persist shortcuts to storage."""

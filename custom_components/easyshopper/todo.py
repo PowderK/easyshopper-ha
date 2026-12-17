@@ -1,6 +1,8 @@
 """Todo platform for EASY Shopper."""
 from __future__ import annotations
 
+import asyncio
+import re
 from typing import Any
 from homeassistant.components.todo import (
     TodoListEntity,
@@ -58,15 +60,17 @@ class EasyShopperTodoList(CoordinatorEntity, TodoListEntity):
             brand = product.get("brand")
             p_name = product.get("name")
             tag = item.get("tag")
-            amount = item.get("amount", 1)
+            amount = item.get("amount")
+            if amount is None:
+                amount = 1
             unit = item.get("unit") or ""
 
             display_name = tag or p_name or brand or "Unbekannter Artikel"
             if brand and p_name and brand not in display_name:
                 display_name = f"[{brand}] {display_name}"
-            
-            if amount > 1 or unit:
-                display_name = f"{amount}x {display_name} {unit}".strip()
+
+            qty_str = str(int(amount)) if float(amount).is_integer() else str(amount)
+            display_name = f"{qty_str}x {display_name} {unit}".strip()
 
             items.append(
                 TodoItem(
@@ -79,11 +83,20 @@ class EasyShopperTodoList(CoordinatorEntity, TodoListEntity):
 
     async def async_create_todo_item(self, item: TodoItem) -> None:
         """Add an item to the list."""
+        summary = item.summary.strip()
+        amount = 1
+        match = re.match(r"^(\d+)\s*[xX×]?\s+(.+)$", summary)
+        if match:
+            amount = max(1, int(match.group(1)))
+            summary = match.group(2).strip()
+
         await self._api.add_item(
-            product_name=item.summary,
-            store_guid=self._entry.data.get(CONF_STORE_GUID)
+            product_name=summary,
+            amount=amount,
+            store_guid=self._entry.data.get(CONF_STORE_GUID),
         )
-        await self.coordinator.async_request_refresh()
+        await asyncio.sleep(0.4)
+        await self.coordinator.async_refresh()
 
     async def async_update_todo_item(self, item: TodoItem) -> None:
         """Update a todo item (Delete if completed)."""
@@ -92,11 +105,13 @@ class EasyShopperTodoList(CoordinatorEntity, TodoListEntity):
                 item.uid,
                 store_guid=self._entry.data.get(CONF_STORE_GUID)
             )
-        await self.coordinator.async_request_refresh()
+            await asyncio.sleep(0.4)
+        await self.coordinator.async_refresh()
 
     async def async_delete_todo_items(self, uids: list[str]) -> None:
         """Delete items from the list."""
         store_guid = self._entry.data.get(CONF_STORE_GUID)
         for uid in uids:
             await self._api.delete_item(uid, store_guid=store_guid)
-        await self.coordinator.async_request_refresh()
+        await asyncio.sleep(0.4)
+        await self.coordinator.async_refresh()

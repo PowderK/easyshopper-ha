@@ -1,6 +1,7 @@
 """The EASY Shopper integration."""
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import timedelta
 
@@ -105,8 +106,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
         for item in items:
             amount = call.data.get("amount") or item.get("amount", 1)
-            await target_api.add_item(item["name"], amount=amount, store_guid=data.get("store_guid"))
-        await coord.async_request_refresh()
+            ok = await target_api.add_item(item["name"], amount=amount, store_guid=data.get("store_guid"))
+            if not ok:
+                raise HomeAssistantError(f"Konnte '{item['name']}' nicht zur EASY Shopper Liste hinzufügen.")
+        await asyncio.sleep(0.4)
+        await coord.async_refresh()
 
     async def handle_scan_barcode(call: ServiceCall) -> None:
         data = await _get_active_entry()
@@ -134,7 +138,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
         name = product["name"]
         category = category_override or product.get("category", "Allgemein")
-        await target_api.add_item(name, amount=amount, store_guid=data.get("store_guid"))
+        ok = await target_api.add_item(name, amount=amount, store_guid=data.get("store_guid"))
+        if not ok:
+            raise HomeAssistantError(f"Konnte '{name}' nicht zur EASY Shopper Liste hinzufügen.")
 
         if save_shortcut:
             await mgr.async_add_or_update(
@@ -143,7 +149,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 amount=amount,
                 barcode=barcode,
             )
-        await coord.async_request_refresh()
+        await asyncio.sleep(0.4)
+        await coord.async_refresh()
 
     if not hass.services.has_service(DOMAIN, "add_shortcut"):
         hass.services.async_register(DOMAIN, "add_shortcut", handle_add_shortcut)
