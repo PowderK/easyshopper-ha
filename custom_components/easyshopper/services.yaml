@@ -1,0 +1,105 @@
+add_shortcut:
+  name: Shortcut hinzufügen
+  description: Speichert ein häufig benötigtes Lebensmittel als Shortcut in einer Kategorie (optional mit Barcode).
+  fields:
+    name:
+      name: Produktname
+      description: Name des Lebensmittels (z. B. Milch).
+      required: true
+      example: "Milch"
+      selector:
+        text:
+    category:
+      name: Kategorie
+      description: Kategorie für den Shortcut (z. B. Milchprodukte, Obst & Gemüse).
+      required: false
+      default: "Allgemein"
+      example: "Milchprodukte"
+      selector:
+        text:
+    amount:
+      name: Standardmenge
+      description: Standardmenge beim Hinzufügen.
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 99
+    barcode:
+      name: Barcode / EAN
+      description: Optionaler Barcode des Produkts.
+      required: false
+      example: "4008400404127"
+      selector:
+        text:
+
+remove_shortcut:
+  name: Shortcut entfernen
+  description: Entfernt einen gespeicherten Lebensmittel-Shortcut.
+  fields:
+    name:
+      name: Produktname
+      description: Name des zu löschenden Shortcuts.
+      required: true
+      selector:
+        text:
+
+use_shortcut:
+  name: Shortcut zur Einkaufsliste hinzufügen
+  description: Fügt einen einzelnen Shortcut oder alle Shortcuts einer Kategorie zur EASY Shopper Einkaufsliste hinzu.
+  fields:
+    name:
+      name: Produktname
+      description: Name des Shortcuts (optional, falls Kategorie gewählt wird).
+      required: false
+      selector:
+        text:
+    category:
+      name: Kategorie
+      description: Alle Shortcuts dieser Kategorie hinzufügen.
+      required: false
+      selector:
+        text:
+    amount:
+      name: Menge
+      description: Überschreibt die gespeicherte Standardmenge.
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 99
+
+scan_barcode:
+  name: Barcode scannen & hinzufügen
+  description: Sucht einen Barcode zuerst in den gespeicherten Shortcuts, dann bei EDEKA und danach in Open Food Facts und fügt das Produkt hinzu.
+  fields:
+    barcode:
+      name: Barcode / EAN
+      description: Gescannte EAN-/GTIN-Nummer.
+      required: true
+      example: "4008400404127"
+      selector:
+        text:
+    amount:
+      name: Menge
+      description: Anzahl der hinzuzufügenden Artikel.
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 99
+    save_as_shortcut:
+      name: Als Shortcut speichern
+      description: Speichert das gefundene Produkt inklusive Barcode automatisch als Shortcut.
+      required: false
+      default: true
+      selector:
+        boolean:
+    category:
+      name: Kategorie
+      description: Optionale Kategorie für den gespeicherten Shortcut.
+      required: false
+      selector:
+        text:
