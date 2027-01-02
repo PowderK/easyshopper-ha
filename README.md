@@ -67,14 +67,14 @@ Klicke einfach auf den Button, um das Repository direkt in deinem HACS hinzuzuf�
 2. Gib deine **Postleitzahl** ein, lies die AGB/Datenschutzhinweise und bestätige das Häkchen:
 
 <p align="center">
-  <img src="assets/screenshots/setup_step1_plz.png" alt="Schritt 1: PLZ und AGB" width="600" />
+  <img src="assets/screenshots/setup_step1_plz.png?v=2" alt="Schritt 1: PLZ und AGB" width="600" />
 </p>
 
 ### Schritt 2: Markt auswählen
 Wähle deinen gewünschten EDEKA- / Marktkauf-Markt aus der automatisch gefundenen Liste:
 
 <p align="center">
-  <img src="assets/screenshots/setup_step2_store.png" alt="Schritt 2: Markt auswählen" width="600" />
+  <img src="assets/screenshots/setup_step2_store.png?v=2" alt="Schritt 2: Markt auswählen" width="600" />
 </p>
 
 ### Schritt 3: Entitäten & Smartphone-Pairing
@@ -83,7 +83,7 @@ Nach der Einrichtung stehen dir in der Integration zwei Entitäten zur Verfügun
 - `image.pairing_qr_code` – Der **Pairing-QR-Code**, den du in der EASY Shopper App auf deinem Smartphone scannst (*Mit einer Einkaufsliste verbinden*), um beide Listen zu verknüpfen.
 
 <p align="center">
-  <img src="assets/screenshots/integration_overview.png" alt="EASY Shopper Integration Übersicht" width="750" />
+  <img src="assets/screenshots/integration_overview.png?v=2" alt="EASY Shopper Integration Übersicht" width="750" />
 </p>
 
 ---
@@ -93,7 +93,7 @@ Nach der Einrichtung stehen dir in der Integration zwei Entitäten zur Verfügun
 Du kannst deine Einkaufsliste, individuelle **Shortcuts** (mit Kategorien, Mengenauswahl und Icons) sowie den **Barcode-Scanner** direkt in deinem Dashboard einbinden:
 
 <p align="center">
-  <img src="assets/screenshots/dashboard_overview.png" alt="EASY Shopper Dashboard Ansicht" width="750" />
+  <img src="assets/screenshots/dashboard_overview.png?v=2" alt="EASY Shopper Dashboard Ansicht" width="750" />
 </p>
 
 ### Verfügbare Aktionen (Dienste)
