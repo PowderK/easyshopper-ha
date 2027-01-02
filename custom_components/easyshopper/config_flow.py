@@ -26,9 +26,10 @@ class EasyShopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._selected_store_guid = None
         self._tos_accepted = False
 
-    async def async_step_user(self, user_input=None):
+    async def async_step_user(self, user_input=None, errors=None):
         """Handle the initial step: TOS and PLZ."""
-        errors = {}
+        if errors is None:
+            errors = {}
         if user_input is not None:
             self._plz = user_input[CONF_PLZ]
             self._tos_accepted = user_input[CONF_ADD_ITEM_TO_SHOPPING_LIST_ACCEPTED]
@@ -39,8 +40,8 @@ class EasyShopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return await self.async_step_select_store()
 
         data_schema = vol.Schema({
-            vol.Required(CONF_PLZ): str,
-            vol.Required(CONF_ADD_ITEM_TO_SHOPPING_LIST_ACCEPTED, default=False): bool,
+            vol.Required(CONF_PLZ, default=self._plz or ""): str,
+            vol.Required(CONF_ADD_ITEM_TO_SHOPPING_LIST_ACCEPTED, default=self._tos_accepted): bool,
         })
 
         return self.async_show_form(
@@ -60,9 +61,16 @@ class EasyShopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if self._api is None:
             self._api = EasyShopperAPI(async_get_clientsession(self.hass))
 
+        if not self._api.token:
+            secret = await self._api.signup()
+            if not secret:
+                return self.async_abort(reason="signup_failed")
+            if not await self._api.login():
+                return self.async_abort(reason="login_failed")
+            await self._api.accept_legal()
+
         if not self._stores:
             # 1. Geocode PLZ to Lat/Lon via Nominatim
-            # Note: In a real integration, we might want a more robust way
             geo_url = f"https://nominatim.openstreetmap.org/search?postalcode={self._plz}&country=germany&format=json"
             headers = {"User-Agent": "HomeAssistant-EasyShopper-Integration"}
             
@@ -90,8 +98,7 @@ class EasyShopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors["base"] = "no_stores_found"
 
         if errors:
-            # Back to step 1 if error
-            return await self.async_step_user()
+            return await self.async_step_user(errors=errors)
 
         # Create selection list
         store_options = {
@@ -108,17 +115,13 @@ class EasyShopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     async def async_step_finish(self, user_input=None):
         """Create the bot account and save."""
-        # 1. Signup
-        secret = await self._api.signup()
-        if not secret:
-            return self.async_abort(reason="signup_failed")
-
-        # 2. Login
-        if not await self._api.login():
-            return self.async_abort(reason="login_failed")
-
-        # 3. Accept Legal
-        await self._api.accept_legal()
+        if not self._api.token:
+            secret = await self._api.signup()
+            if not secret:
+                return self.async_abort(reason="signup_failed")
+            if not await self._api.login():
+                return self.async_abort(reason="login_failed")
+            await self._api.accept_legal()
 
         return self.async_create_entry(
             title=f"EASY Shopper ({self._plz})",

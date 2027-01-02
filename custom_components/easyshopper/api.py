@@ -98,12 +98,16 @@ class EasyShopperAPI:
 
     async def get_nearest_stores(self, lat: float, lon: float, limit: int = 10):
         """Find nearby stores based on coordinates."""
-        url = f"{BASE_URL}{API_PATH}/v4/store/nearest-neighbor"
-        params = {"latitude": lat, "longitude": lon, "limit": limit}
-        
-        async with self.session.get(url, params=params, headers=self.get_headers()) as r:
+        if not self.token:
+            await self.login()
+        url = f"{BASE_URL}{API_PATH}/v4/store/nearest"
+        payload = {"lat": lat, "lon": lon}
+
+        async with self.session.post(url, json=payload, headers=self.get_headers()) as r:
             if r.status == 200:
-                return await r.json()
+                stores = await r.json()
+                return stores[:limit] if isinstance(stores, list) else []
+            _LOGGER.error("get_nearest_stores failed (%s): %s", r.status, await r.text())
             return []
 
     async def get_shopping_list(self):
