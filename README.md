@@ -62,12 +62,45 @@ Klicke einfach auf den Button, um das Repository direkt in deinem HACS hinzuzuf�
 
 ## ⚙️ Einrichtung & Pairing
 
-1. Gehe in Home Assistant zu **Einstellungen → Geräte & Dienste → Integration hinzufügen**.
-2. Suche nach **EASY Shopper** und wähle die Integration aus.
-3. Gib deine **Postleitzahl** ein und wähle deinen gewünschten Markt aus der Liste.
-4. Nach der Einrichtung stehen dir folgende Entitäten zur Verfügung:
-   - `todo.easy_shopper_...` – Deine Einkaufsliste.
-   - `image.easy_shopper_...` – Der **Pairing-QR-Code**, den du mit der EASY Shopper App auf deinem Smartphone scannen kannst, um beide Listen zu verknüpfen.
+### Schritt 1: Integration hinzufügen & Postleitzahl eingeben
+1. Gehe in Home Assistant zu **Einstellungen → Geräte & Dienste → Integration hinzufügen** und suche nach **EASY Shopper**.
+2. Gib deine **Postleitzahl** ein, lies die AGB/Datenschutzhinweise und bestätige das Häkchen:
+
+<p align="center">
+  <img src="assets/screenshots/setup_step1_plz.png" alt="Schritt 1: PLZ und AGB" width="600" />
+</p>
+
+### Schritt 2: Markt auswählen
+Wähle deinen gewünschten EDEKA- / Marktkauf-Markt aus der automatisch gefundenen Liste:
+
+<p align="center">
+  <img src="assets/screenshots/setup_step2_store.png" alt="Schritt 2: Markt auswählen" width="600" />
+</p>
+
+### Schritt 3: Entitäten & Smartphone-Pairing
+Nach der Einrichtung stehen dir in der Integration zwei Entitäten zur Verfügung:
+- `todo.easy_shopper` – Deine synchronisierte Einkaufsliste.
+- `image.pairing_qr_code` – Der **Pairing-QR-Code**, den du in der EASY Shopper App auf deinem Smartphone scannst (*Mit einer Einkaufsliste verbinden*), um beide Listen zu verknüpfen.
+
+<p align="center">
+  <img src="assets/screenshots/integration_overview.png" alt="EASY Shopper Integration Übersicht" width="750" />
+</p>
+
+---
+
+## 📱 Dashboard & Dienste (Shortcuts & Barcode-Scan)
+
+Du kannst deine Einkaufsliste, individuelle **Shortcuts** (mit Kategorien, Mengenauswahl und Icons) sowie den **Barcode-Scanner** direkt in deinem Dashboard einbinden:
+
+<p align="center">
+  <img src="assets/screenshots/dashboard_overview.png" alt="EASY Shopper Dashboard Ansicht" width="750" />
+</p>
+
+### Verfügbare Aktionen (Dienste)
+- `easyshopper.add_shortcut` – Häufig benötigte Lebensmittel mit Kategorie, Menge, Icon und optionalem Barcode speichern.
+- `easyshopper.use_shortcut` – Einzelnen Shortcut oder alle Shortcuts einer Kategorie zur Einkaufsliste hinzufügen.
+- `easyshopper.remove_shortcut` – Gespeicherten Shortcut entfernen.
+- `easyshopper.scan_barcode` – EAN/Barcode scannen (sucht automatisch zuerst in den gespeicherten Shortcuts, dann bei **EDEKA** und anschließend in **Open Food Facts**).
 
 ---
 
